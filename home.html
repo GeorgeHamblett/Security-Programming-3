@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<h1>Home</h1>
+<p>Welcome.</p>
+
+<p>
+  <a class="btn" href="{{ url_for('main.login') }}">Login</a>
+  <a class="btn" href="{{ url_for('main.register') }}">Create an account</a>
+</p>
+{% endblock %}

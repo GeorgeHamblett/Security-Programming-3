@@ -1,0 +1,57 @@
+    {% extends 'base.html' %}
+    {% block title %}Create Account{% endblock %}
+    {% block content %}
+
+    <h1>Create Your Account</h1>
+    <p>Please fill in the form below to register.</p>
+
+    <form method="POST" novalidate>
+        {{ form.hidden_tag() }}
+
+        <div class="field">
+            <label for="{{ form.username.id }}">{{ form.username.label.text }}</label>
+            {{ form.username(
+                id=form.username.id,
+                placeholder="name@university.ac.uk"
+            ) }}
+            {% if form.username.errors %}
+                <div class="errors">{{ form.username.errors | join(', ') }}</div>
+            {% endif %}
+        </div>
+
+        <div class="field">
+            <label for="{{ form.password.id }}">{{ form.password.label.text }}</label>
+            {{ form.password(
+                id=form.password.id,
+                placeholder="At least 10 characters, including uppercase, number and symbol"
+            ) }}
+            {% if form.password.errors %}
+                <div class="errors">{{ form.password.errors | join(', ') }}</div>
+            {% endif %}
+        </div>
+
+        <div class="field">
+            <label for="{{ form.bio.id }}">{{ form.bio.label.text }}</label>
+            {{ form.bio(
+                id=form.bio.id,
+                placeholder="Your bio (max 1000 characters). Allowed tags: b, i, u, em, strong, a, p, ul, ol, li, br",
+                rows="4"
+            ) }}
+            {% if form.bio.errors %}
+                <div class="errors">{{ form.bio.errors | join(', ') }}</div>
+            {% endif %}
+        </div>
+
+        <button class="btn" type="submit">Create Account</button>
+    </form>
+
+    <hr style="margin: 1.5rem 0;">
+
+    <div>
+        <a class="btn" href="{{ url_for('main.home') }}">Back to Home</a>
+        <a class="btn" href="{{ url_for('main.login') }}" style="margin-left: .5rem;">
+            Already have an account? Login
+        </a>
+    </div>
+
+    {% endblock %}
